@@ -34,12 +34,12 @@ TEST(mylib, dummy) {
 }
 
 TEST(mylib, somthing) {
-  EXPECT_FALSE(1, 22);
+  EXPECT_FALSE(1 == 22);
   EXPECT_EQ(true, true);
 }
 
 TEST(mylib, other_thing) {
-  int *a = NULL
+  int *a = NULL;
   EXPECT_NULL(a);
 
   float b = 1.2345;
