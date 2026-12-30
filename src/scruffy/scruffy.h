@@ -45,8 +45,8 @@ extern "C" {
   SWRAP(double_eq_c(__FILE_NAME__, __LINE__, #left, #right, left, right))
 #define EXPECT_STREQ(left, right)                                              \
   SWRAP(streq_c(__FILE_NAME__, __LINE__, #left, #right, left, right))
-#define EXPECT_NULL(ptr) SWRAP(null_c(__FILE_NAME__, __LINE__, #ptr, p))
-#define EXPECT_NOT_NULL(ptr) SWRAP(not_null_c(__FILE_NAME__, __LINE__, #ptr, p))
+#define EXPECT_NULL(ptr) SWRAP(null_c(__FILE_NAME__, __LINE__, #ptr, ptr))
+#define EXPECT_NOT_NULL(ptr) SWRAP(not_null_c(__FILE_NAME__, __LINE__, #ptr, ptr))
 
 // Test registration macro to build test suite and cases
 #define TEST(suite, name)                                                      \

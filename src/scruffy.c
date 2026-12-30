@@ -166,7 +166,7 @@ void float_eq_c(const char *file, int line, const char *l, const char *r, float 
   float epsilon = 1e-9;
   float diff    = fabsf((left) - (right));
   if (diff > epsilon) {
-    error_msg_c(file, line, "Expected %s == %s, got %f != %f (diff %f > %f)", l, r, (float)(left), (float)(right), diff, epsilon);
+    error_msg_c(file, line, "Expected %s == %s, got %f != %f (diff %f > %f)\n", l, r, (float)(left), (float)(right), diff, epsilon);
   }
 }
 
@@ -175,7 +175,7 @@ void double_eq_c(const char *file, int line, const char *l, const char *r, doubl
   double epsilon = 1e-9;
   double diff    = fabs((left) - (right));
   if (diff > epsilon) {
-    error_msg_c(file, line, "Expected %s == %s, got %lf != %lf (diff %lf > %lf)", l, r, (double)(left), (double)(right), diff, epsilon);
+    error_msg_c(file, line, "Expected %s == %s, got %lf != %lf (diff %lf > %lf)\n", l, r, (double)(left), (double)(right), diff, epsilon);
   }
 }
 
