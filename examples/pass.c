@@ -44,3 +44,19 @@ TEST(scruffy_pass, strings) {
   const char *s = "hello there brown cow!?";
   EXPECT_STREQ(s, "hello there brown cow!?");
 }
+
+static int a = 42;
+void f(int **p) {
+  *p = &a;
+  if (**p == a) printf("good\n");
+  else printf("bad\n");
+}
+
+TEST(scruffy_pass, funcs) {
+  int *p = NULL;
+  EXPECT_NULL(p);
+  f(&p);
+  printf("p=%p\n", *p);
+  // if (*p == a) EXPECT_TRUE(1);
+  // else EXPECT_TRUE(0);
+}
