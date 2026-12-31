@@ -3,8 +3,8 @@
 #include <stdlib.h>
 
 TEST(scruffy_fail, floats) {
-  int *ptr = (int*)malloc(1000);
-  
+  int *ptr = (int *)malloc(1000);
+
   float a = 3.12;
   EXPECT_FLOAT_EQ(a, 3.1f);
 

@@ -13,4 +13,4 @@ if [ ! -f "$FORMAT" ]; then
 fi
 
 # clang-format --verbose --style=file:"$FORMAT" -i stdc/**/*.c libuv/**/*.c
-clang-format --verbose -i stdc/**/*.c libuv/**/*.c
+clang-format --verbose -i src/**/*.h src/**/*.c examples/**/*.c

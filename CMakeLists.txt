@@ -58,7 +58,7 @@ add_library(${PROJECT_NAME}
 target_include_directories(${PROJECT_NAME} PUBLIC src/)
 
 # Examples -----------------------------------------------------------
-message(STATUS "-> Building ${PROJECT_NAME} examples is ${BUILD_EXAMPLES}")
 if(${BUILD_EXAMPLES})
+    message(STATUS "-> Building ${PROJECT_NAME} examples")
   add_subdirectory(examples)
 endif()

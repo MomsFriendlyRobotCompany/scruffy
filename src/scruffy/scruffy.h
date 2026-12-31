@@ -8,7 +8,7 @@
 
 #pragma once
 
-#if defined __cplusplus
+#ifdef __cplusplus
 extern "C" {
 #endif
 
@@ -46,7 +46,8 @@ extern "C" {
 #define EXPECT_STREQ(left, right)                                              \
   SWRAP(streq_c(__FILE_NAME__, __LINE__, #left, #right, left, right))
 #define EXPECT_NULL(ptr) SWRAP(null_c(__FILE_NAME__, __LINE__, #ptr, ptr))
-#define EXPECT_NOT_NULL(ptr) SWRAP(not_null_c(__FILE_NAME__, __LINE__, #ptr, ptr))
+#define EXPECT_NOT_NULL(ptr)                                                   \
+  SWRAP(not_null_c(__FILE_NAME__, __LINE__, #ptr, ptr))
 
 // Test registration macro to build test suite and cases
 #define TEST(suite, name)                                                      \
@@ -150,6 +151,6 @@ static void scruffy_sys_info() {
 }
 //////////////////////////////////////////////////////
 
-#if defined __cplusplus
+#ifdef __cplusplus
 }
 #endif

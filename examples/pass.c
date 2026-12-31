@@ -1,5 +1,5 @@
 #include <scruffy/scruffy.h>
-#include <unistd.h>
+// #include <unistd.h>
 // #include <stdlib.h>
 
 TEST(scruffy_pass, floats) {
@@ -10,7 +10,6 @@ TEST(scruffy_pass, floats) {
   EXPECT_DOUBLE_EQ(b, 12.34567);
   EXPECT_DOUBLE_EQ(b, 12.34567);
   EXPECT_DOUBLE_EQ(b, 12.34567);
-  // sleep(2);
 }
 
 TEST(scruffy_pass, equals) {
@@ -48,15 +47,16 @@ TEST(scruffy_pass, strings) {
 static int a = 42;
 void f(int **p) {
   *p = &a;
-  if (**p == a) printf("good\n");
-  else printf("bad\n");
+  // if (**p == a) printf("good\n");
+  // else printf("bad\n");
 }
 
 TEST(scruffy_pass, funcs) {
   int *p = NULL;
   EXPECT_NULL(p);
   f(&p);
-  printf("p=%p\n", *p);
-  // if (*p == a) EXPECT_TRUE(1);
-  // else EXPECT_TRUE(0);
+  // printf("p=%p\n", p);
+  EXPECT_NOT_NULL(p);
+  EXPECT_EQ(*p, a);
+  EXPECT_TRUE(*p == a);
 }
